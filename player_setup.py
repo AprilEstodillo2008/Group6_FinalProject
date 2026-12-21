@@ -1,3 +1,4 @@
+#Player setup module
 WEAPONS = {
    "Crimson Greatsword": {"bonus_dmg": 5, "bonus_hp": 0, "desc": "+5 Base DMG"},
    "Soul-Reaper Scythe": {"bonus_dmg": 8, "bonus_hp": -5, "desc": "+8 DMG | -5 HP"},
