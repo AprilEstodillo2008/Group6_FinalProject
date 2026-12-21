@@ -83,51 +83,6 @@ def play_sound(event):
    if not SOUND_ENABLED:
        return
 
-
-   def finish_enemy_phase(self):
-       self.dodging_phase = False
-       self.canvas.itemconfig(self.dodge_banner, text="YOUR TURN: Choose an Attack or Move with W/A/S/D",
-                              fill=THEME["gold"])
-
-
-       if not self.hit_taken_this_turn:
-           play_sound("dodge")
-           self.show_floating_text(self.hero_pos[0], self.hero_pos[1] - 60, "DODGED! 0 DMG", "#2ec4b6")
-           self.log("[EVADED] You dodged the monster's attack!")
-
-
-       if self.player["hp"] <= 0:
-           play_sound("lose")
-           for p in self.hero_parts:
-               self.canvas.delete(p)
-           self.log(f"\n[DEFEAT] {self.enemy['name'].upper()} claimed your soul...")
-           self.show_end_buttons(won=False)
-       else:
-           self.set_buttons_state("normal")
-
-
-   def finish_enemy_phase(self):
-       self.dodging_phase = False
-       self.canvas.itemconfig(self.dodge_banner, text="YOUR TURN: Choose an Attack or Move with W/A/S/D",
-                              fill=THEME["gold"])
-
-
-       if not self.hit_taken_this_turn:
-           play_sound("dodge")
-           self.show_floating_text(self.hero_pos[0], self.hero_pos[1] - 60, "DODGED! 0 DMG", "#2ec4b6")
-           self.log("[EVADED] You dodged the monster's attack!")
-
-
-       if self.player["hp"] <= 0:
-           play_sound("lose")
-           for p in self.hero_parts:
-               self.canvas.delete(p)
-           self.log(f"\n[DEFEAT] {self.enemy['name'].upper()} claimed your soul...")
-           self.show_end_buttons(won=False)
-       else:
-           self.set_buttons_state("normal")
-
-
    sfx_map = {
        "start":    ([(293.7, 110), (349.2, 110), (440.0, 110), (587.3, 280)], "saw", 0.75),
        "set_name": ([(523.3, 80), (784.0, 150)], "sine", 0.80),
